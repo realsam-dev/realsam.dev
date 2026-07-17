@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Samuel Nwaokocha — Redirecting...</title>
+    <!-- Tailwind CSS Play CDN & Config for Class-Based Dark Mode -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+      };
+    </script>
+    <!-- Inter Web Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Open Graph Meta Tags for Social Media -->
+    <meta
+      property="og:title"
+      content="Samuel Nwaokocha – UX Designer & Web Developer"
+    />
+    <meta
+      property="og:description"
+      content="Designing intuitive user experiences and building responsive web applications."
+    />
+    <meta property="og:image" content="https://realsam.dev/assets/images/og.png" />
+    <meta property="og:url" content="https://realsam.dev" />
+    <meta property="og:type" content="website" />
+
+    <!-- Twitter Card for Twitter Preview -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Samuel Nwaokocha – UX Designer & Web Developer"
+    />
+    <meta
+      name="twitter:description"
+      content="Designing intuitive user experiences and building responsive web applications."
+    />
+    <meta name="twitter:image" content="https://realsam.dev/assets/images/og.png" />
+
+    <!-- Favicon Icons -->
+    <link
+      rel="icon"
+      href="assets/images/favicon.png"
+      type="image/png"
+    />
+
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+      }
+    </style>
+
+    <!-- Theme Initialization Script: Prevents flashing on page load -->
+    <script>
+      (function () {
+        const savedTheme = localStorage.getItem("theme");
+        if (
+          savedTheme === "dark" ||
+          (!savedTheme &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches)
+        ) {
+          document.documentElement.classList.add("dark");
+        } else {
+          document.documentElement.classList.remove("dark");
+        }
+      })();
+    </script>
+
+    <!-- Fallback meta redirect if JavaScript is disabled -->
+    <!--
+    <noscript>
+      <meta
+        http-equiv="refresh"
+        content="60;url=https://realsampro.framer.website/"
+      />
+    </noscript>
+    -->
+  </head>
+  <body
+    class="bg-zinc-50 text-zinc-900 dark:bg-[#0D0D0D] dark:text-gray-100 min-h-screen flex flex-col justify-between p-6 md:p-12 selection:bg-zinc-200 dark:selection:bg-zinc-800 selection:text-zinc-900 dark:selection:text-white transition-colors duration-200"
+  >
+    <!-- SVGs -->
+    <svg style="display: none">
+      <symbol
+        id="realsam-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          fill-rule="evenodd"
+          clip-rule="evenodd"
+          d="M20.9555 7.461C20.9555 4.44497 18.5105 2 15.4945 
+              2H7.05477V4.82979H15.147C16.7098 4.82979 17.9768 6.12155 17.9768 7.6844C17.9768 9.24725 16.7098 
+              10.539 15.147 10.539H7.05477L7.05476 10.5532C4.22415 10.7567 1.99094 13.1176 1.99094 
+              16V16.4965C1.99094 19.5125 4.43591 21.9575 7.45194 21.9575H15.8917L14.4519 19.078H7.79945C6.2366 
+              19.078 4.96966 17.7863 4.96966 16.2234C4.96966 14.8402 5.96212 13.6693 7.2738 13.4185H15.4945C18.5105 
+              13.4185 20.9555 10.9735 20.9555 7.95745V7.461ZM7.05477 10.539L8.49448 10.539L7.45194 10.539C7.31837 
+              10.539 7.18592 10.5438 7.05476 10.5532L7.05477 10.539Z"
+          fill="currentColor"
+        />
+        <path
+          d="M21.3516 21.9869C21.8999 21.9797 22.1558 21.5714 21.9231 21.0748L19.2896 15.4556C18.9406 14.7108 
+              17.9909 14.1157 17.1684 14.1265L16.1756 14.1395C15.9014 14.1431 15.7735 14.3473 15.8898 14.5955L18.9446 
+              21.1138C19.1773 21.6104 19.8105 22.0071 20.3588 21.9999L21.3516 21.9869Z"
+          fill="currentColor"
+        />
+      </symbol>
+    </svg>
+
+    <!-- Header & Interactive Theme Switcher -->
+    <header
+      class="w-full max-w-5xl mx-auto flex justify-between items-center md:mb-12"
+    >
+      <div class="flex items-center gap-2">
+        <svg class="h-5 w-5 text-zinc-600 dark:text-zinc-400">
+          <use href="#realsam-icon"></use>
+        </svg>
+        <div
+          class="text-sm tracking-widest font-medium text-zinc-500 dark:text-zinc-500"
+        >
+          realsam.dev
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <!-- Interactive Theme Switcher Button -->
+        <button
+          id="theme-toggle"
+          aria-label="Toggle visual theme"
+          class="p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 hover:bg-zinc-100 dark:hover:bg-zinc-800/80 text-zinc-500 dark:text-zinc-400 transition-colors"
+        >
+          <!-- Sun Icon (visible in Dark Mode) -->
+          <svg
+            id="theme-sun"
+            class="h-4 w-4 hidden dark:block"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"
+            />
+          </svg>
+          <!-- Moon Icon (visible in Light Mode) -->
+          <svg
+            id="theme-moon"
+            class="h-4 w-4 block dark:hidden"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+            />
+          </svg>
+        </button>
+        <div
+          class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"
+          title="Systems online"
+        ></div>
+      </div>
+    </header>
+
+    <!-- Main Center Status Block -->
+    <main
+      class="w-full max-w-lg mx-auto text-center my-auto flex flex-col items-center gap-6"
+    >
+      <!-- Production Banner -->
+      <div
+        class="w-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 rounded-2xl p-4 text-left flex gap-3 items-start mt-4"
+      >
+        <div class="p-1 bg-emerald-500/20 rounded-lg shrink-0 mt-0.5">
+          <svg
+            class="h-4 w-4"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"
+            />
+          </svg>
+        </div>
+        <div>
+          <h2 class="text-xs font-semibold uppercase tracking-wider">
+            Deploy Update
+          </h2>
+          <p
+            class="text-xs text-zinc-600 dark:text-zinc-400 mt-1 leading-relaxed"
+          >
+            The canonical domain
+            <strong class="text-zinc-900 dark:text-zinc-200 font-medium"
+              >realsam.dev</strong
+            >
+            is officially live and serving production applications! We are
+            transitioning our workspace.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2 mt-2">
+        <h1
+          class="text-2xl font-light tracking-tight text-zinc-900 dark:text-white md:text-3xl"
+        >
+          Connecting to
+          <span class="font-normal text-zinc-500 dark:text-zinc-400"
+            >realsampro.framer.website</span
+          >
+        </h1>
+        <p
+          class="text-sm text-zinc-500 dark:text-zinc-500 leading-relaxed max-w-sm mx-auto"
+        >
+          Taking you to my official portfolio interface. If you aren't
+          redirected shortly, use the action button below.
+        </p>
+      </div>
+
+      <!-- Interactive Ticking Timer Display -->
+      <div
+        class="flex items-center gap-3 bg-zinc-200/30 dark:bg-zinc-900/50 border border-zinc-300/30 dark:border-zinc-800/80 px-4 py-2.5 rounded-full text-sm text-zinc-600 dark:text-zinc-400"
+      >
+        <svg
+          class="animate-spin h-4 w-4 text-zinc-500"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+        >
+          <circle
+            class="opacity-25"
+            cx="12"
+            cy="12"
+            r="10"
+            stroke="currentColor"
+            stroke-width="4"
+          ></circle>
+          <path
+            class="opacity-75"
+            fill="currentColor"
+            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+          ></path>
+        </svg>
+        <span
+          >Redirecting in
+          <strong
+            id="countdown-text"
+            class="text-zinc-900 dark:text-white font-semibold"
+            >60</strong
+          >
+          seconds...</span
+        >
+      </div>
+
+      <!-- Manual Fallback Button -->
+      <a
+        href="https://realsampro.framer.website/"
+        class="group flex items-center gap-2 text-xs uppercase tracking-widest text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors duration-200 mt-2 mb-6 md:mb-0"
+      >
+        <span>Go Immediately</span>
+        <svg
+          class="h-3 w-3 transform group-hover:translate-x-1 transition-transform duration-200"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M14 5l7 7m0 0l-7 7m7-7H3"
+          />
+        </svg>
+      </a>
+    </main>
+
+    <!-- Elegant Grounded Footer -->
+    <footer
+      class="w-full max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-[11px] tracking-wider text-zinc-500 dark:text-zinc-600 uppercase"
+    >
+      <div>&copy; 2026 Samuel Nwaokocha</div>
+      <div>Product Design &bull; Front-end Engineering</div>
+    </footer>
+
+    <!-- JavaScript Timer & Theme Logic Engine -->
+    <script>
+      const targetUrl = "https://realsampro.framer.website/";
+      let timeLeft = 60; //60 seconds countdown
+      const displayElement = document.getElementById("countdown-text");
+
+      // Redirect logic
+      const countdownInterval = setInterval(() => {
+        timeLeft--;
+        if (displayElement) {
+          displayElement.textContent = timeLeft;
+        }
+
+        if (timeLeft <= 0) {
+          clearInterval(countdownInterval);
+          window.location.href = targetUrl;
+        }
+      }, 1000);
+
+      // Manual Theme Toggler Logic
+      const themeToggleBtn = document.getElementById("theme-toggle");
+
+      themeToggleBtn.addEventListener("click", () => {
+        const isDark = document.documentElement.classList.toggle("dark");
+
+        // Persist setting inside localStorage
+        if (isDark) {
+          localStorage.setItem("theme", "dark");
+        } else {
+          localStorage.setItem("theme", "light");
+        }
+      });
+    </script>
+  </body>
+</html>
